@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQUA Wine & Spirits — Your Neighborhood Bottle Shop in River North, Chicago</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#faf6f0;--cream-dark:#f0e8da;--olive:#5a6340;--olive-light:#6e7a4e;--olive-pale:rgba(90,99,64,.08);--terra:#c17852;--terra-light:#d48a64;--terra-glow:rgba(193,120,82,.2);--brown:#3d2b1f;--text:#2e2a26;--text-light:#7a7168;--white:#ffffff;--card-bg:#fffdf9;--border:#e5ddd2}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',sans-serif;background:var(--cream);color:var(--text);cursor:none;overflow-x:hidden}
+.cursor{position:fixed;width:12px;height:12px;background:#f5c542;border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:difference}
+.cursor-trail{position:fixed;width:36px;height:36px;border:1.5px solid var(--olive);border-radius:50%;pointer-events:none;z-index:9998;transition:transform .08s ease,width .3s,height .3s}
+a,button{cursor:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:1rem 4%;display:flex;justify-content:space-between;align-items:center;background:rgba(250,246,240,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:all .3s}
+.nav-logo{font-family:'Lora',serif;font-size:1.6rem;font-weight:700;color:var(--olive)}
+.nav-logo span{color:var(--terra)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--olive)}
+.nav-cta{background:var(--olive);color:var(--cream);padding:.6rem 1.5rem;border-radius:100px;font-size:.8rem;font-weight:600;border:none;text-decoration:none;transition:all .3s}
+.nav-cta:hover{background:var(--olive-light);transform:translateY(-1px);box-shadow:0 4px 15px rgba(90,99,64,.2)}
+.menu-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:5px}
+.menu-toggle span{width:24px;height:2px;background:var(--text);transition:.3s}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:7rem 4% 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:60%;height:140%;background:radial-gradient(ellipse at center,rgba(193,120,82,.06) 0%,transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;max-width:1300px;margin:0 auto;align-items:center;width:100%}
+.hero-text{max-width:580px}
+.hero-tag{display:inline-flex;align-items:center;gap:.6rem;background:var(--olive-pale);color:var(--olive);padding:.45rem 1.2rem;border-radius:100px;font-size:.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.8rem}
+.hero-tag svg{width:14px;height:14px}
+.hero h1{font-family:'Lora',serif;font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:700;line-height:1.15;color:var(--brown);margin-bottom:1.2rem}
+.hero h1 .olive{color:var(--olive)}
+.hero h1 .terra{color:var(--terra)}
+.hero p{color:var(--text-light);font-size:1rem;line-height:1.8;margin-bottom:2rem;max-width:480px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-olive{background:var(--olive);color:var(--cream);padding:.85rem 2rem;border-radius:100px;font-size:.85rem;font-weight:600;border:none;text-decoration:none;transition:all .3s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-olive:hover{background:var(--olive-light);transform:translateY(-2px);box-shadow:0 8px 25px rgba(90,99,64,.2)}
+.btn-terra-outline{border:1.5px solid var(--terra);color:var(--terra);padding:.85rem 2rem;border-radius:100px;font-size:.85rem;font-weight:600;text-decoration:none;background:transparent;transition:all .3s}
+.btn-terra-outline:hover{background:var(--terra);color:var(--white)}
+.hero-trust{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+.trust-item{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--text-light)}
+.trust-item .icon{font-size:1.2rem}
+.trust-item strong{color:var(--text);font-weight:600}
+.hero-img{position:relative}
+.hero-img img{width:100%;border-radius:20px;object-fit:cover;aspect-ratio:4/5;box-shadow:0 20px 60px rgba(61,43,31,.1)}
+.hero-img .badge{position:absolute;top:1.5rem;right:1.5rem;background:var(--white);padding:.8rem 1.2rem;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.badge .stars{color:#e8a838;font-size:.9rem}
+.badge .text{font-size:.7rem;color:var(--text-light);margin-top:.2rem}
+.hero-img .leaf{position:absolute;bottom:2rem;left:-1.5rem;background:var(--olive);color:var(--cream);padding:1rem 1.3rem;border-radius:14px;font-size:.8rem;font-weight:600;box-shadow:0 6px 20px rgba(90,99,64,.25)}
+.leaf small{display:block;font-size:.65rem;font-weight:400;opacity:.8;margin-top:.15rem}
+
+/* SECTION */
+section{padding:6rem 4%}
+.section-label{display:inline-block;color:var(--olive);font-size:.7rem;letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:.6rem}
+.section-title{font-family:'Lora',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--brown);margin-bottom:.8rem}
+.section-subtitle{color:var(--text-light);max-width:550px;line-height:1.8;font-size:.92rem}
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-header .section-subtitle{margin:0 auto}
+
+/* COLLECTIONS */
+.collections{background:var(--white)}
+.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;max-width:1200px;margin:0 auto}
+.collection-card{background:var(--card-bg);border-radius:20px;overflow:hidden;border:1px solid var(--border);transition:transform .3s,box-shadow .3s}
+.collection-card:hover{transform:translateY(-6px);box-shadow:0 16px 50px rgba(61,43,31,.1)}
+.collection-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card-body{padding:1.8rem}
+.card-body .card-tag{display:inline-block;background:var(--olive-pale);color:var(--olive);padding:.25rem .7rem;border-radius:100px;font-size:.65rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:.6rem}
+.card-body h3{font-family:'Lora',serif;font-size:1.3rem;font-weight:700;color:var(--brown);margin-bottom:.4rem}
+.card-body p{color:var(--text-light);font-size:.85rem;line-height:1.7;margin-bottom:1rem}
+.card-link{color:var(--terra);font-size:.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;transition:gap .2s}
+.card-link:hover{gap:.6rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1200px;margin:0 auto;align-items:center}
+.about-img{position:relative;border-radius:20px;overflow:hidden}
+.about-img img{width:100%;aspect-ratio:5/6;object-fit:cover}
+.about-img .corner-accent{position:absolute;top:0;left:0;width:80px;height:80px;border-top:3px solid var(--olive);border-left:3px solid var(--olive);border-radius:20px 0 0 0}
+.about-text .section-subtitle{margin-bottom:1.5rem}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
+.value{background:var(--cream);border-radius:14px;padding:1.3rem;border:1px solid var(--border)}
+.value-icon{width:40px;height:40px;background:var(--olive-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:.6rem}
+.value h4{font-size:.85rem;font-weight:600;color:var(--brown);margin-bottom:.2rem}
+.value p{font-size:.75rem;color:var(--text-light);line-height:1.5}
+
+/* DELIVERY CTA */
+.delivery{background:linear-gradient(135deg,var(--olive) 0%,var(--olive-light) 100%);text-align:center;border-radius:0;position:relative;overflow:hidden}
+.delivery::before{content:'';position:absolute;top:0;right:0;width:300px;height:300px;background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);pointer-events:none}
+.delivery .section-label{color:rgba(250,246,240,.6)}
+.delivery .section-title{color:var(--cream);max-width:600px;margin:0 auto .8rem}
+.delivery .section-subtitle{color:rgba(250,246,240,.75);margin:0 auto 2rem;text-align:center}
+.btn-cream{background:var(--cream);color:var(--olive);padding:.85rem 2.5rem;border-radius:100px;font-size:.85rem;font-weight:600;border:none;text-decoration:none;transition:all .3s;display:inline-block}
+.btn-cream:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,.15);background:var(--white)}
+
+/* HOURS */
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1100px;margin:0 auto;align-items:start}
+.hours-card{background:var(--white);border-radius:16px;padding:2rem;border:1px solid var(--border)}
+.hours-list{list-style:none}
+.hours-list li{display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);font-size:.9rem}
+.hours-list li:last-child{border-bottom:none}
+.hours-list .day{font-weight:500;color:var(--brown)}
+.hours-list .time{color:var(--olive);font-weight:600}
+.location-card{background:var(--white);border-radius:16px;padding:2rem;border:1px solid var(--border)}
+.location-card h3{font-family:'Lora',serif;font-size:1.3rem;color:var(--brown);margin-bottom:1.5rem}
+.location-detail{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:1.1rem;font-size:.9rem;color:var(--text-light)}
+.location-detail .icon{color:var(--terra);font-size:1.1rem;min-width:20px;text-align:center}
+.map-btn{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;background:var(--olive-pale);color:var(--olive);padding:.6rem 1.2rem;border-radius:100px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all .2s}
+.map-btn:hover{background:var(--olive);color:var(--cream)}
+
+/* FOOTER */
+footer{background:var(--brown);color:rgba(250,246,240,.65);padding:3rem 4% 1.5rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto}
+.footer-logo{font-family:'Lora',serif;font-size:1.5rem;font-weight:700;color:var(--cream);margin-bottom:.8rem}
+.footer-logo span{color:var(--terra)}
+.footer-desc{font-size:.85rem;line-height:1.7;max-width:350px}
+.footer-col h4{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--terra);margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.5rem}
+.footer-col ul a{color:rgba(250,246,240,.55);text-decoration:none;font-size:.85rem;transition:color .2s}
+.footer-col ul a:hover{color:var(--cream)}
+.footer-bottom{text-align:center;padding-top:2rem;margin-top:2rem;border-top:1px solid rgba(250,246,240,.1);font-size:.75rem}
+.footer-bottom span{color:var(--terra)}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(250,246,240,.98);flex-direction:column;padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .menu-toggle{display:flex}
+  .hero-grid,.about-grid,.hours-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-img{order:-1}
+  .hero-img .leaf{left:1rem;bottom:1rem}
+  .collection-grid{grid-template-columns:1fr}
+  .about-values{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:1.5rem}
+  section{padding:4rem 5%}
+  .hero{padding:6rem 5% 3rem}
+  .hero-trust{gap:1rem;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Aqua <span>·</span> Spirits</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#hours">Visit</a></li>
+  </ul>
+  <a href="#delivery" class="nav-cta">Order Delivery</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text fade-up">
+      <div class="hero-tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        River North, Chicago
+      </div>
+      <h1>Your <span class="olive">Neighborhood</span> Wine & <span class="terra">Spirits</span> Shop</h1>
+      <p>A warm welcome, a thoughtful selection, and honest recommendations. Aqua is the kind of bottle shop where everyone knows your name — and your favorite pour.</p>
+      <div class="hero-btns">
+        <a href="#delivery" class="btn-olive">🚚 Get Delivery</a>
+        <a href="#collections" class="btn-terra-outline">Browse the Shelves</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span class="icon">⭐</span><strong>4.7</strong> on Google</div>
+        <div class="trust-item"><span class="icon">💬</span><strong>120+</strong> Reviews</div>
+        <div class="trust-item"><span class="icon">🍷</span><strong>500+</strong> Labels</div>
+      </div>
+    </div>
+    <div class="hero-img fade-up">
+      <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=700&q=80" alt="Wine bottles on display" loading="lazy">
+      <div class="badge">
+        <div class="stars">★★★★★</div>
+        <div class="text">120+ happy customers</div>
+      </div>
+      <div class="leaf">Open Today<small>Mon–Sat from 10 AM</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+  <div class="section-header fade-up">
+    <span class="section-label">What's on Our Shelves</span>
+    <h2 class="section-title">Curated with Care</h2>
+    <p class="section-subtitle">Every bottle here has a story. Our staff knows them all — just ask. We love nothing more than helping you discover your new favorite.</p>
+  </div>
+  <div class="collection-grid">
+    <div class="collection-card fade-up">
+      <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80" alt="Wine selection" loading="lazy">
+      <div class="card-body">
+        <span class="card-tag">300+ Labels</span>
+        <h3>Wine</h3>
+        <p>From easy-drinking weeknight bottles to special occasion splurges. Reds, whites, rosés, and bubbles.</p>
+        <a href="#" class="card-link">Explore Wine →</a>
+      </div>
+    </div>
+    <div class="collection-card fade-up">
+      <img src="https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&q=80" alt="Spirits selection" loading="lazy">
+      <div class="card-body">
+        <span class="card-tag">Top Shelf & More</span>
+        <h3>Spirits</h3>
+        <p>Bourbon, rye, scotch, tequila, mezcal, vodka, gin — from everyday pours to allocated rarities.</p>
+        <a href="#" class="card-link">Explore Spirits →</a>
+      </div>
+    </div>
+    <div class="collection-card fade-up">
+      <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=600&q=80" alt="Beer and craft selection" loading="lazy">
+      <div class="card-body">
+        <span class="card-tag">Local & Imported</span>
+        <h3>Beer & Cider</h3>
+        <p>Chicago-brewed craft, Belgian classics, IPAs, stouts, lagers, ciders, and seasonal picks.</p>
+        <a href="#" class="card-link">Explore Beer →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img fade-up">
+      <img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=700&q=80" alt="Wine shelves at Aqua" loading="lazy">
+      <div class="corner-accent"></div>
+    </div>
+    <div class="about-text fade-up">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">A Bottle Shop with Heart</h2>
+      <p class="section-subtitle">Aqua Wine & Spirits started as a simple idea: create a liquor store that feels like coming home. Nestled on La Salle Drive in River North, we're the neighborhood spot where regulars swing by for a recommendation and newcomers leave as friends.</p>
+      <p class="section-subtitle">Our team doesn't just stock shelves — we taste, we travel, we learn. Every bottle here earned its spot. And if you're not sure what you're looking for, that's our favorite kind of customer.</p>
+      <div class="about-values">
+        <div class="value">
+          <div class="value-icon">🤝</div>
+          <h4>Personal Service</h4>
+          <p>Real humans, real recommendations</p>
+        </div>
+        <div class="value">
+          <div class="value-icon">🌿</div>
+          <h4>Hand-Selected</h4>
+          <p>Every bottle tasted by our team</p>
+        </div>
+        <div class="value">
+          <div class="value-icon">🚲</div>
+          <h4>Local Delivery</h4>
+          <p>Fast delivery across Chicago</p>
+        </div>
+        <div class="value">
+          <div class="value-icon">🏘️</div>
+          <h4>Community First</h4>
+          <p>Proud River North neighbor</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY CTA -->
+<section class="delivery" id="delivery">
+  <div class="fade-up">
+    <span class="section-label">Stay Cozy</span>
+    <h2 class="section-title">We'll Bring It to You</h2>
+    <p class="section-subtitle">Don't want to leave the couch? We get it. Call or order for delivery across Chicago — your favorites, right to your door.</p>
+    <a href="tel:+13125550000" class="btn-cream">📞 Call (312) 555-0000</a>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="section-header fade-up">
+    <span class="section-label">Come Say Hi</span>
+    <h2 class="section-title">Hours & Location</h2>
+    <p class="section-subtitle">We're easy to find and always happy to see you.</p>
+  </div>
+  <div class="hours-grid">
+    <div class="hours-card fade-up">
+      <ul class="hours-list">
+        <li><span class="day">Monday — Thursday</span><span class="time">10:00 AM — 10:00 PM</span></li>
+        <li><span class="day">Friday — Saturday</span><span class="time">10:00 AM — 11:00 PM</span></li>
+        <li><span class="day">Sunday</span><span class="time">11:00 AM — 9:00 PM</span></li>
+      </ul>
+    </div>
+    <div class="location-card fade-up">
+      <h3>Find Us</h3>
+      <div class="location-detail"><span class="icon">📍</span><span>503 N La Salle Dr, Chicago, IL 60654</span></div>
+      <div class="location-detail"><span class="icon">📞</span><span>(312) 555-0000</span></div>
+      <div class="location-detail"><span class="icon">✉️</span><span>hello@aquaspirits.com</span></div>
+      <a href="https://maps.google.com/?q=503+N+La+Salle+Dr+Chicago+IL+60654" target="_blank" class="map-btn">📍 Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Aqua <span>·</span> Spirits</div>
+      <p class="footer-desc">Your friendly neighborhood wine & spirits shop in River North, Chicago. Great bottles, honest advice, warm vibes.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#hours">Visit Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Social</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Yelp</a></li>
+        <li><a href="#">Google Reviews</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Aqua Wine & Spirits. All rights reserved. | Website by <span>Corner Digital Group</span></div>
+</footer>
+
+<script>
+const cursor=document.getElementById('cursor'),trail=document.getElementById('cursorTrail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.transform=`translate(${mx-6}px,${my-6}px)`});
+function animateTrail(){tx+=(mx-tx)*.12;ty+=(my-ty)*.12;trail.style.transform=`translate(${tx-18}px,${ty-18}px)`;requestAnimationFrame(animateTrail)}
+animateTrail();
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>{trail.style.width='50px';trail.style.height='50px'});el.addEventListener('mouseleave',()=>{trail.style.width='36px';trail.style.height='36px'})});
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
