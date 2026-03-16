@@ -122,8 +122,8 @@ footer{background:var(--brown);color:rgba(250,246,240,.65);padding:3rem 4% 1.5re
 .footer-bottom span{color:var(--terra)}
 
 /* ANIMATIONS */
-.fade-up{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
-.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up{opacity:1;transform:translateY(0)}
+
 
 @media(max-width:768px){
   .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(250,246,240,.98);flex-direction:column;padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--border)}
@@ -334,8 +334,7 @@ footer{background:var(--brown);color:rgba(250,246,240,.65);padding:3rem 4% 1.5re
 
 <script>
 document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
-const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.15});
-document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
 </script>
 </body>
 </html>
