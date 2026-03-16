@@ -9,10 +9,6 @@
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{--cream:#faf6f0;--cream-dark:#f0e8da;--olive:#5a6340;--olive-light:#6e7a4e;--olive-pale:rgba(90,99,64,.08);--terra:#c17852;--terra-light:#d48a64;--terra-glow:rgba(193,120,82,.2);--brown:#3d2b1f;--text:#2e2a26;--text-light:#7a7168;--white:#ffffff;--card-bg:#fffdf9;--border:#e5ddd2}
 html{scroll-behavior:smooth}
-body{font-family:'Nunito Sans',sans-serif;background:var(--cream);color:var(--text);cursor:none;overflow-x:hidden}
-.cursor{position:fixed;width:12px;height:12px;background:#f5c542;border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:difference}
-.cursor-trail{position:fixed;width:36px;height:36px;border:1.5px solid var(--olive);border-radius:50%;pointer-events:none;z-index:9998;transition:transform .08s ease,width .3s,height .3s}
-a,button{cursor:none}
 
 /* NAV */
 nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:1rem 4%;display:flex;justify-content:space-between;align-items:center;background:rgba(250,246,240,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:all .3s}
@@ -147,8 +143,8 @@ footer{background:var(--brown);color:rgba(250,246,240,.65);padding:3rem 4% 1.5re
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-trail" id="cursorTrail"></div>
+
+
 
 <!-- NAV -->
 <nav>
@@ -337,9 +333,7 @@ footer{background:var(--brown);color:rgba(250,246,240,.65);padding:3rem 4% 1.5re
 </footer>
 
 <script>
-const cursor=document.getElementById('cursor'),trail=document.getElementById('cursorTrail');
 let mx=0,my=0,tx=0,ty=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.transform=`translate(${mx-6}px,${my-6}px)`});
 function animateTrail(){tx+=(mx-tx)*.12;ty+=(my-ty)*.12;trail.style.transform=`translate(${tx-18}px,${ty-18}px)`;requestAnimationFrame(animateTrail)}
 animateTrail();
 document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>{trail.style.width='50px';trail.style.height='50px'});el.addEventListener('mouseleave',()=>{trail.style.width='36px';trail.style.height='36px'})});
